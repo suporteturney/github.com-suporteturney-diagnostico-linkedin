@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnóstico de LinkedIn · Turney Academy</title>
+  <meta name="description" content="Descubra quais palavras-chave usar no LinkedIn para ser encontrado por recrutadores internacionais. Método validado com +1.000 aprovados em +25 países." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@400;600;700;800&family=Merriweather:ital,wght@1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #0E152F;
+      --navy-deep:  #060A1F;
+      --champagne:  #C9A876;
+      --champagne-light: #E8D9BA;
+      --brown:      #73452B;
+      --bege:       #E8DEC4;
+      --linho:      #FAF7F0;
+      --white:      #FFFFFF;
+      --border-gold: rgba(201,168,118,0.22);
+      --border-bege: rgba(14,21,47,0.12);
+      --r-sm: 4px;
+      --r-md: 10px;
+      --r-lg: 14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Catamaran', sans-serif;
+      background: var(--linho);
+      color: var(--navy);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── HEADER ─── */
+    .site-header {
+      background: var(--navy);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 0 1.5rem;
+      height: 54px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo { display: flex; align-items: center; gap: 9px; text-decoration: none; }
+    .logo-mark {
+      width: 28px; height: 28px;
+      border: 1.5px solid var(--champagne); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 13px; color: var(--champagne);
+    }
+    .logo-name {
+      font-weight: 700; font-size: 11px; color: var(--white);
+      letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.1;
+    }
+    .logo-sub { font-size: 9px; color: var(--champagne); letter-spacing: 0.05em; display: block; }
+    .header-right { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--champagne); font-weight: 700; }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: var(--navy-deep);
+      padding: 4rem 1.5rem 5rem;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .hero-ring {
+      position: absolute; border-radius: 50%;
+      border: 1px solid rgba(201,168,118,0.07);
+      pointer-events: none;
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+    }
+    .hero-inner { position: relative; max-width: 600px; margin: 0 auto; }
+    .hero-eyebrow {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--champagne); margin-bottom: 1.1rem;
+    }
+    .hero h1 {
+      font-weight: 800; font-size: clamp(1.8rem, 7vw, 3rem);
+      line-height: 1.05; color: var(--white);
+      text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 0.2rem;
+    }
+    .hero h1 em { color: var(--champagne); font-style: normal; display: block; }
+    .hero-quote {
+      font-family: 'Merriweather', serif; font-style: italic;
+      font-size: 0.9rem; color: rgba(255,255,255,0.38);
+      margin: 1.25rem auto 2.25rem; max-width: 360px; line-height: 1.8;
+    }
+    .hero-stats {
+      display: flex; border: 1px solid var(--border-gold);
+      border-radius: var(--r-sm); overflow: hidden;
+      max-width: 380px; margin: 0 auto;
+    }
+    .hero-stat { flex: 1; padding: 1.1rem 0.5rem; text-align: center; border-right: 1px solid var(--border-gold); }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat strong { display: block; font-weight: 800; font-size: 1.25rem; color: var(--champagne); line-height: 1; }
+    .hero-stat span { font-size: 9px; text-transform: uppercase; letter-spacing: 0.07em; color: rgba(255,255,255,0.3); margin-top: 3px; display: block; }
+
+    /* ─── GAME CONTAINER ─── */
+    .game-wrap { max-width: 600px; margin: 0 auto; padding: 1.75rem 1.25rem 5rem; }
+
+    /* ─── PROGRESS BAR ─── */
+    .progress-bar-wrap {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+    .progress-track { flex: 1; height: 2px; background: rgba(14,21,47,0.12); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--champagne); border-radius: 999px; transition: width 0.4s ease; }
+    .progress-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--champagne); white-space: nowrap; min-width: 40px; text-align: right; }
+
+    /* ─── QUESTION CARD ─── */
+    .q-card {
+      background: var(--navy);
+      border-radius: var(--r-lg); padding: 1.75rem 1.5rem;
+      margin-bottom: 1rem;
+      animation: slideUp 0.3s ease;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .q-stage-label {
+      font-size: 9px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--champagne);
+      margin-bottom: 0.6rem; display: block;
+    }
+    .q-text {
+      font-weight: 800; font-size: clamp(1.05rem, 3.5vw, 1.2rem);
+      color: var(--white); line-height: 1.35; margin-bottom: 1.1rem;
+    }
+    .q-tip {
+      display: flex; gap: 8px; align-items: flex-start;
+      border-top: 1px solid var(--border-gold);
+      padding-top: 0.9rem; margin-bottom: 1.1rem;
+    }
+    .q-tip svg { flex-shrink: 0; margin-top: 2px; }
+    .q-tip-text {
+      font-family: 'Merriweather', serif; font-style: italic;
+      font-size: 12px; color: rgba(255,255,255,0.38); line-height: 1.7;
+    }
+    textarea, input[type="text"], input[type="email"], input[type="tel"] {
+      width: 100%; padding: 0.85rem 1rem;
+      font-size: 15px; font-family: 'Catamaran', sans-serif;
+      color: var(--white); background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,168,118,0.22);
+      border-radius: var(--r-sm); outline: none;
+      transition: border-color 0.2s, background 0.2s; line-height: 1.55;
+    }
+    textarea { resize: none; min-height: 88px; }
+    textarea:focus, input:focus {
+      border-color: var(--champagne); background: rgba(255,255,255,0.07);
+    }
+    textarea::placeholder, input::placeholder { color: rgba(255,255,255,0.2); }
+
+    /* ─── CURRENT ANSWER PREVIEW ─── */
+    .prev-answer {
+      background: rgba(201,168,118,0.1);
+      border: 1px solid rgba(201,168,118,0.2);
+      border-radius: var(--r-sm);
+      padding: 0.6rem 0.9rem;
+      font-size: 12px; color: rgba(255,255,255,0.55);
+      font-style: italic; margin-bottom: 0.9rem;
+      display: flex; align-items: flex-start; gap: 6px;
+    }
+    .prev-answer span { font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--champagne); display: block; margin-bottom: 2px; white-space: nowrap; }
+
+    /* ─── BUTTONS ─── */
+    .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--champagne); color: var(--navy-deep);
+      border: none; border-radius: var(--r-sm);
+      padding: 0.85rem 1.75rem;
+      font-size: 12px; font-weight: 700; font-family: 'Catamaran', sans-serif;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.15s, transform 0.1s;
+      flex: 1; justify-content: center;
+    }
+    .btn-primary:hover { background: var(--champagne-light); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-back {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: transparent; color: rgba(201,168,118,0.6);
+      border: 1px solid rgba(201,168,118,0.18);
+      border-radius: var(--r-sm); padding: 0.85rem 1rem;
+      font-size: 11px; font-weight: 700; font-family: 'Catamaran', sans-serif;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      cursor: pointer; transition: color 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .btn-back:hover { color: var(--champagne); border-color: rgba(201,168,118,0.35); }
+
+    .btn-skip {
+      background: transparent; color: rgba(255,255,255,0.25);
+      border: none; padding: 0.5rem 0;
+      font-size: 11px; font-family: 'Catamaran', sans-serif;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      cursor: pointer; width: 100%; text-align: center;
+      margin-top: 0.25rem;
+      transition: color 0.15s;
+    }
+    .btn-skip:hover { color: rgba(255,255,255,0.45); }
+
+    .optional-badge {
+      font-size: 9px; background: rgba(201,168,118,0.12); color: var(--champagne);
+      border-radius: 2px; padding: 2px 6px; margin-left: 6px;
+      vertical-align: middle; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    /* ─── TRANSITION SCREEN ─── */
+    .transition-screen {
+      background: var(--navy);
+      border-radius: var(--r-lg); overflow: hidden;
+      animation: slideUp 0.4s ease;
+    }
+    .transition-top {
+      background: var(--navy-deep);
+      padding: 2.5rem 1.75rem 2rem; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .transition-top::before {
+      content: ''; position: absolute;
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 300px; height: 300px; border-radius: 50%;
+      border: 1px solid rgba(201,168,118,0.08); pointer-events: none;
+    }
+    .transition-icon {
+      width: 52px; height: 52px;
+      border: 1.5px solid var(--champagne); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.25rem; position: relative;
+    }
+    .transition-pulse {
+      position: absolute; inset: -8px;
+      border: 1px solid rgba(201,168,118,0.2); border-radius: 50%;
+      animation: pulseRing 2s ease-out infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 1; }
+      100% { transform: scale(1.2); opacity: 0; }
+    }
+    .transition-eyebrow {
+      font-size: 9px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--champagne); margin-bottom: 0.5rem;
+    }
+    .transition-title {
+      font-weight: 800; font-size: clamp(1.2rem, 4vw, 1.5rem);
+      color: var(--white); text-transform: uppercase; letter-spacing: 0.02em;
+      line-height: 1.2; margin-bottom: 0.75rem;
+    }
+    .transition-title em { color: var(--champagne); font-style: normal; }
+    .transition-body {
+      font-family: 'Merriweather', serif; font-style: italic;
+      font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.75;
+      max-width: 380px; margin: 0 auto;
+    }
+    .transition-bottom { padding: 1.75rem; }
+    .transition-checks { margin-bottom: 1.5rem; }
+    .t-check {
+      display: flex; align-items: center; gap: 10px;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border-gold);
+    }
+    .t-check:last-child { border-bottom: none; }
+    .t-check-icon {
+      width: 18px; height: 18px; flex-shrink: 0;
+      background: rgba(201,168,118,0.15); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .t-check-text { font-size: 12px; color: rgba(255,255,255,0.6); }
+    .t-check-text strong { color: rgba(255,255,255,0.88); font-weight: 700; }
+
+    /* ─── LOADING ─── */
+    .loading-state {
+      background: var(--navy); border-radius: var(--r-lg);
+      padding: 4rem 2rem; text-align: center;
+    }
+    .dots { display: flex; gap: 8px; justify-content: center; margin-bottom: 1.5rem; }
+    .dot { width: 8px; height: 8px; background: var(--champagne); border-radius: 50%; animation: bounce 1.2s ease-in-out infinite; }
+    .dot:nth-child(2) { animation-delay: 0.2s; }
+    .dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce { 0%,80%,100%{transform:scale(0.6);opacity:0.3} 40%{transform:scale(1);opacity:1} }
+    .loading-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--champagne); margin-bottom: 0.4rem; }
+    .loading-title { font-weight: 800; font-size: 1.25rem; color: var(--white); text-transform: uppercase; letter-spacing: 0.03em; }
+    .loading-sub { font-family: 'Merriweather', serif; font-style: italic; font-size: 12px; color: rgba(255,255,255,0.3); margin-top: 0.5rem; line-height: 1.7; }
+
+    /* ─── RESULT ─── */
+    .result-header {
+      background: var(--navy-deep); border-radius: var(--r-lg);
+      padding: 2rem 1.5rem; margin-bottom: 1rem;
+      position: relative; overflow: hidden;
+      animation: slideUp 0.4s ease;
+    }
+    .result-header::after {
+      content: ''; position: absolute; bottom: -60px; right: -60px;
+      width: 200px; height: 200px;
+      border: 1px solid rgba(201,168,118,0.1); border-radius: 50%;
+    }
+    .result-eyebrow { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--champagne); margin-bottom: 0.4rem; }
+    .result-cargo { font-weight: 800; font-size: clamp(1.4rem, 5vw, 2rem); color: var(--white); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.1; margin-bottom: 1.1rem; }
+    .var-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .var-chip {
+      background: rgba(201,168,118,0.1); border: 1px solid rgba(201,168,118,0.25);
+      border-radius: 2px; padding: 4px 10px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--champagne);
+    }
+
+    .result-section {
+      background: var(--white); border: 1px solid var(--border-bege);
+      border-radius: var(--r-lg); padding: 1.25rem; margin-bottom: 0.75rem;
+    }
+    .result-section.dark { background: var(--navy); border-color: var(--border-gold); }
+
+    .section-label { font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--champagne); margin-bottom: 0.85rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag { border-radius: 2px; padding: 4px 10px; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    .tag-navy   { background: var(--navy); color: var(--champagne); }
+    .tag-bege   { background: var(--bege); color: var(--brown); }
+    .tag-brown  { background: rgba(115,69,43,0.1); color: var(--brown); }
+    .tag-dark   { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.65); border: 1px solid rgba(255,255,255,0.1); }
+    .sub-label  { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brown); margin: 0.85rem 0 0.5rem; }
+    .sub-label.light { color: var(--champagne); }
+
+    .where-row { padding: 0.75rem 0; border-bottom: 1px solid var(--border-bege); }
+    .where-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .where-key { font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--champagne); margin-bottom: 3px; }
+    .where-val { font-size: 13px; color: var(--navy); line-height: 1.6; }
+
+    .alert-item {
+      display: flex; gap: 10px; align-items: flex-start;
+      border-left: 2px solid var(--champagne);
+      padding: 0.7rem 0.9rem; margin-bottom: 0.5rem;
+      background: var(--bege); border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    }
+    .alert-text { font-size: 13px; color: var(--brown); line-height: 1.6; }
+    .direction-text { font-family: 'Merriweather', serif; font-style: italic; font-size: 14px; color: rgba(255,255,255,0.72); line-height: 1.85; }
+
+    /* ─── CTA ─── */
+    .cta-section {
+      background: var(--navy-deep); border-radius: var(--r-lg);
+      padding: 2.75rem 1.5rem; text-align: center; margin-top: 1.5rem;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before { content:''; position:absolute; top:50%;left:50%;transform:translate(-50%,-50%); width:400px;height:400px;border-radius:50%;border:1px solid rgba(201,168,118,0.06);pointer-events:none; }
+    .cta-section::after  { content:''; position:absolute; top:50%;left:50%;transform:translate(-50%,-50%); width:240px;height:240px;border-radius:50%;border:1px solid rgba(201,168,118,0.09);pointer-events:none; }
+    .cta-inner { position: relative; }
+    .cta-eyebrow { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--champagne); margin-bottom: 0.75rem; }
+    .cta-section h2 { font-weight: 800; font-size: clamp(1.2rem,4vw,1.6rem); color: var(--white); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.2; margin-bottom: 0.6rem; }
+    .cta-section h2 em { color: var(--champagne); font-style: normal; }
+    .cta-quote { font-family: 'Merriweather', serif; font-style: italic; font-size: 12px; color: rgba(255,255,255,0.32); margin-bottom: 1.75rem; line-height: 1.75; }
+    .btn-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--champagne); color: var(--navy-deep);
+      border: none; border-radius: var(--r-sm);
+      padding: 1rem 2rem; font-size: 12px; font-weight: 800;
+      font-family: 'Catamaran', sans-serif;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.15s, transform 0.1s; width: 100%; justify-content: center;
+    }
+    .btn-cta:hover { background: var(--champagne-light); }
+    .btn-cta:active { transform: scale(0.98); }
+
+    /* ─── FOOTER ─── */
+    .site-footer { background: var(--navy-deep); border-top: 1px solid var(--border-gold); padding: 1.75rem 1.5rem; text-align: center; }
+    .footer-name { font-weight: 700; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--champagne); margin-bottom: 3px; }
+    .footer-sub { font-size: 9px; letter-spacing: 0.07em; color: rgba(255,255,255,0.2); }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="#">
+      <div class="logo-mark">t</div>
+      <div>
+        <span class="logo-name">Turney Academy</span>
+        <span class="logo-sub">Carreira Internacional</span>
+      </div>
+    </a>
+    <span class="header-right">Diagnóstico gratuito</span>
+  </header>
+
+  <section class="hero">
+    <div class="hero-ring" style="width:560px;height:560px;"></div>
+    <div class="hero-ring" style="width:320px;height:320px;"></div>
+    <div class="hero-inner">
+      <p class="hero-eyebrow">LinkedIn Estratégico · Método Turney</p>
+      <h1>Diagnóstico de<em>Palavras-chave</em></h1>
+      <p class="hero-quote">"Não oferecemos atalhos.<br>Oferecemos clareza, estratégia e ação."</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>+5.000</strong><span>Alunos</span></div>
+        <div class="hero-stat"><strong>+1.000</strong><span>Aprovados</span></div>
+        <div class="hero-stat"><strong>+25</strong><span>Países</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="game-wrap">
+      <div id="app"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-name">Turney Academy</div>
+    <div class="footer-sub">Clareza · Estratégia · Ação · &copy; 2026</div>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "554891782423";
+    const ANTHROPIC_KEY   = "SUA_CHAVE_AQUI";   // ← TROQUE pela sua API key (sk-ant-...)
+    const SHEET_WEBHOOK   = "https://script.google.com/a/macros/turneyacademy.com/s/AKfycbzXGKJoN5lFPiRMi4gnvLEuuzpPugNlXJyk3KcpebXPIQj0CdhSlOT7D6b0Ez6eV6z-/exec";
+
+    const STAGES = ["Contexto", "Histórico", "Diferenciais", "Seus dados"];
+
+    // Questions 0-11 = conteúdo; 12-16 = lead capture
+    const LEAD_START = 12;
+
+    const QUESTIONS = [
+      { id:0,  stage:0, type:"textarea", text:"Qual é o cargo que você quer conquistar nos próximos meses?",                               tip:"O cargo-alvo define quais palavras-chave são prioridade no seu LinkedIn.",                                                         ph:"Ex: Gerente de Marketing Digital, UX Designer, Analista de Dados..." },
+      { id:1,  stage:0, type:"textarea", text:"Você busca atuação remota, internacional, no Brasil ou uma combinação?",                    tip:"Isso define se vamos incluir nomenclaturas em inglês e termos de mercado global.",                                                   ph:"Ex: Remoto e internacional, preferencialmente em empresas europeias..." },
+      { id:2,  stage:0, type:"textarea", text:"Em quais áreas, setores ou tipos de empresa você quer atuar?",                             tip:"Cada setor tem vocabulário próprio. Recrutadores buscam termos específicos. Vamos mapear os seus.",                              ph:"Ex: Startups de tecnologia, fintechs, empresas SaaS B2B..." },
+      { id:3,  stage:0, type:"textarea", text:"Hoje, o que você faz profissionalmente?",                                                  tip:"Queremos entender de onde você parte para traçar o melhor caminho de posicionamento.",                                               ph:"Ex: Sou analista de marketing em uma agência, cuido de redes sociais e campanhas..." },
+      { id:4,  stage:1, type:"textarea", text:"Quais foram seus 2 ou 3 trabalhos ou experiências mais relevantes até aqui?",              tip:"Não precisa ser o mais recente. O mais relevante para onde você quer chegar.",                                                       ph:"Ex: 3 anos como coordenadora de projetos numa construtora, depois fui para uma startup de EdTech..." },
+      { id:5,  stage:1, type:"textarea", text:"Em cada uma dessas experiências, quais eram suas principais responsabilidades?",            tip:"Quanto mais específico, mais preciso o diagnóstico. Detalhes fazem toda a diferença.",                                                 ph:"Ex: Gerenciava equipe de 5 pessoas, planejava sprints, coordenava entregas com o time de produto..." },
+      { id:6,  stage:1, type:"textarea", text:"Que resultados ou conquistas você teve nessas experiências?",                              tip:"Números concretos são ouro para recrutadores internacionais. Cite dados sempre que possível.",                                          ph:"Ex: Reduzi o churn em 18%, lancei 3 produtos do zero, aumentei tráfego orgânico em 40%..." },
+      { id:7,  stage:1, type:"textarea", text:"Quais ferramentas, plataformas ou metodologias você já usou?",                             tip:"Ferramentas são palavras-chave técnicas que filtros de ATS e recrutadores buscam diretamente.",                                        ph:"Ex: Jira, Notion, Google Analytics, Scrum, Figma, HubSpot, Python, SQL..." },
+      { id:8,  stage:1, type:"textarea", text:"Quais habilidades você mais desenvolveu ao longo da sua trajetória?",                      tip:"Pense tanto em hard skills quanto em competências que atravessam diferentes funções.",                                                  ph:"Ex: Comunicação estratégica, gestão de stakeholders, análise de dados, liderança remota..." },
+      { id:9,  stage:2, type:"textarea", text:"Você tem certificações, idiomas ou formações que fortalecem seu posicionamento?",           tip:"Certificações e idiomas são filtros diretos em buscas de recrutadores internacionais.",                                                ph:"Ex: MBA em Gestão, certificação Google Ads, inglês avançado, espanhol intermediário..." },
+      { id:10, stage:2, type:"textarea", text:"Existe alguma área em que você deseja migrar ou se reposicionar?",                         tip:"Se você está em transição, o diagnóstico identifica as habilidades transferíveis que sustentam essa virada.",                           ph:"Ex: Quero migrar de operações para produto digital, ou do marketing tradicional para growth..." },
+      { id:11, stage:2, type:"textarea", text:"Quais atividades você faz bem e quer continuar fazendo no próximo cargo?",                 tip:"Esse é o seu ponto de ancoragem. O que você quer preservar e ampliar na próxima etapa.",                                              ph:"Ex: Adoro facilitar workshops, criar estratégias de conteúdo, analisar dados para tomar decisões..." },
+      { id:12, stage:3, type:"text",     text:"Qual é o seu nome completo?",                                                              tip:"Para personalizar o diagnóstico.",                                                                                                    ph:"Ex: Ana Paula Silva" },
+      { id:13, stage:3, type:"email",    text:"Qual é o seu melhor e-mail?",                                                              tip:"Para enviarmos seu diagnóstico completo.",                                                                                            ph:"Ex: ana@email.com" },
+      { id:14, stage:3, type:"tel",      text:"WhatsApp com DDD?",                                                                        tip:"Para o nosso time entrar em contato.",                                                                                                ph:"Ex: 11 99999-0000" },
+      { id:15, stage:3, type:"text",     text:"Qual é a sua faixa salarial desejada?",                                                    tip:"Isso permite calibrar o diagnóstico para o patamar correto de vagas internacionais.",                                                ph:"Ex: R$ 8.000 – R$ 12.000 mensais, ou €3.000 – €5.000" },
+      { id:16, stage:3, type:"text",     text:"Qual é a sua faixa salarial atual?",                                                       tip:"Informação opcional, usada apenas para personalização estratégica.",                                                                  ph:"Ex: R$ 6.000 mensais", optional: true },
+    ];
+
+    // State
+    let state = {
+      currentQ: 0,
+      answers: {},       // { qIndex: 'value' }
+      showTransition: false,
+      loading: false,
+      result: null,
+    };
+
+    function $(id) { return document.getElementById(id); }
+    function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    // ─── RENDER ────────────────────────────────────────────────
+    function render() {
+      const el = $('app');
+      if (!el) return;
+
+      if (state.loading)       { el.innerHTML = renderLoading();    scrollTop(); return; }
+      if (state.result) {
+        if (state.result._error) {
+          const isNoKey = ANTHROPIC_KEY === 'SUA_CHAVE_AQUI';
+          const errMsg  = state.result._msg || 'desconhecido';
+          const errRaw  = state.result._raw ? state.result._raw.slice(0, 400) : '';
+          el.innerHTML = `<div class="loading-state">
+            <div class="loading-eyebrow" style="color:#E07070;margin-bottom:0.5rem;">Não foi possível gerar o diagnóstico</div>
+            <div class="loading-title" style="font-size:0.95rem;color:#fff;text-transform:none;font-weight:700;margin-bottom:1rem;">
+              ${isNoKey ? 'A API Key não foi configurada.' : 'Erro na chamada à API.'}
+            </div>
+            <div style="background:rgba(255,255,255,0.05);border-radius:6px;padding:0.85rem;margin-bottom:1.25rem;text-align:left;">
+              <p style="color:rgba(255,255,255,0.5);font-size:12px;line-height:1.7;word-break:break-all;">
+                ${isNoKey
+                  ? 'Abra o arquivo index.html e substitua <strong>SUA_CHAVE_AQUI</strong> pela sua API key (sk-ant-...).'
+                  : '<strong>Mensagem:</strong> ' + errMsg + (errRaw ? '<br><br><strong>Resposta bruta:</strong><br>' + errRaw : '')}
+              </p>
+            </div>
+            <button class="btn-primary" style="width:100%;justify-content:center;" onclick="state.result=null;state.loading=false;state.currentQ=QUESTIONS.length-1;render()">
+              Tentar novamente
+            </button>
+          </div>`;
+          scrollTop();
+        } else {
+          el.innerHTML = renderResult(state.result);
+          scrollTop();
+          attachResultEvents();
+        }
+        return;
+      }
+      if (state.showTransition){ el.innerHTML = renderTransition(); scrollTop(); return; }
+
+      el.innerHTML = renderQuestion();
+      scrollTop();
+      attachQuestionEvents();
+    }
+
+    function scrollTop() { window.scrollTo({ top: document.querySelector('.game-wrap')?.offsetTop - 60 || 0, behavior:'smooth' }); }
+
+    // ─── QUESTION ──────────────────────────────────────────────
+    function renderQuestion() {
+      const q   = QUESTIONS[state.currentQ];
+      const pct = Math.round(((state.currentQ) / QUESTIONS.length) * 100);
+      const isLast = state.currentQ === QUESTIONS.length - 1;
+      const opt = q.optional ? `<span class="optional-badge">Opcional</span>` : '';
+      const prev = state.answers[state.currentQ];
+      const prevHtml = prev ? `
+        <div class="prev-answer">
+          <div style="flex:1"><span>Sua resposta anterior</span>${esc(prev)}</div>
+        </div>` : '';
+
+      const inputHtml = q.type === 'textarea'
+        ? `<textarea id="ans" placeholder="${q.ph}" rows="3">${esc(prev||'')}</textarea>`
+        : `<input id="ans" type="${q.type}" placeholder="${q.ph}" value="${esc(prev||'')}" autocomplete="off" />`;
+
+      const backBtn = state.currentQ > 0
+        ? `<button class="btn-back" onclick="goBack()">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Voltar
+          </button>`
+        : '';
+
+      return `
+        <div class="progress-bar-wrap">
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <span class="progress-label">${state.currentQ + 1}/${QUESTIONS.length}</span>
+        </div>
+
+        <div class="q-card">
+          <span class="q-stage-label">${STAGES[q.stage]}</span>
+          <div class="q-text">${q.text} ${opt}</div>
+          <div class="q-tip">
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5.75" stroke="#C9A876" stroke-width="1.5"/><path d="M6.5 5.5v3.5" stroke="#C9A876" stroke-width="1.5" stroke-linecap="round"/><circle cx="6.5" cy="3.75" r="0.65" fill="#C9A876"/></svg>
+            <span class="q-tip-text">${q.tip}</span>
+          </div>
+          ${inputHtml}
+        </div>
+
+        <div class="actions">
+          ${backBtn}
+          <button class="btn-primary" id="btn-next">
+            ${isLast ? 'Gerar diagnóstico' : 'Avançar'}
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M7.5 3l3.5 3.5L7.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        ${q.optional ? `<button class="btn-skip" onclick="handleSkip()">Pular esta pergunta</button>` : ''}
+      `;
+    }
+
+    function attachQuestionEvents() {
+      const btn = $('btn-next');
+      if (btn) btn.addEventListener('click', handleNext);
+      const inp = $('ans');
+      if (inp) {
+        inp.addEventListener('keydown', e => {
+          if (e.key === 'Enter' && inp.tagName === 'INPUT') { e.preventDefault(); handleNext(); }
+        });
+        // Auto-resize textarea
+        if (inp.tagName === 'TEXTAREA') {
+          inp.addEventListener('input', () => {
+            inp.style.height = 'auto';
+            inp.style.height = Math.max(88, inp.scrollHeight) + 'px';
+          });
+        }
+        setTimeout(() => inp.focus(), 100);
+      }
+    }
+
+    // ─── TRANSITION SCREEN ─────────────────────────────────────
+    function renderTransition() {
+      const checks = [
+        { label: 'Cargo-alvo identificado', done: !!state.answers[0] },
+        { label: 'Histórico mapeado', done: !!(state.answers[4] || state.answers[5]) },
+        { label: 'Habilidades catalogadas', done: !!(state.answers[8] || state.answers[9]) },
+      ];
+      return `
+        <div class="transition-screen">
+          <div class="transition-top">
+            <div class="transition-icon">
+              <div class="transition-pulse"></div>
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                <path d="M11 2L13.5 8H20L14.5 12L16.5 18.5L11 15L5.5 18.5L7.5 12L2 8H8.5L11 2Z" stroke="#C9A876" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="transition-eyebrow">Análise em andamento</div>
+            <div class="transition-title">Suas respostas estão<br><em>sendo processadas</em></div>
+            <p class="transition-body">Estamos cruzando seu perfil com as palavras-chave mais buscadas por recrutadores internacionais. Para liberar seu diagnóstico completo, precisamos de mais alguns dados.</p>
+          </div>
+          <div class="transition-bottom">
+            <div class="transition-checks">
+              ${checks.map(c=>`
+                <div class="t-check">
+                  <div class="t-check-icon">
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#C9A876" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <span class="t-check-text"><strong>${esc(c.label)}</strong></span>
+                </div>`).join('')}
+            </div>
+            <button class="btn-primary" onclick="startLeadCapture()">
+              Continuar e receber o diagnóstico
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M7.5 3l3.5 3.5L7.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="btn-skip" onclick="goBackFromTransition()">← Voltar e corrigir algo</button>
+          </div>
+        </div>`;
+    }
+
+    function startLeadCapture() {
+      state.showTransition = false;
+      state.currentQ = LEAD_START;
+      render();
+    }
+
+    function goBackFromTransition() {
+      state.showTransition = false;
+      state.currentQ = LEAD_START - 1;
+      render();
+    }
+
+    // ─── LOADING ───────────────────────────────────────────────
+    function renderLoading() {
+      return `
+        <div class="loading-state">
+          <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+          <div class="loading-eyebrow">Método Turney em ação</div>
+          <div class="loading-title">Gerando seu diagnóstico...</div>
+          <div class="loading-sub">Mapeando palavras-chave, habilidades transferíveis<br>e posicionamento para vagas internacionais.</div>
+        </div>`;
+    }
+
+    // ─── RESULT ────────────────────────────────────────────────
+    function renderResult(d) {
+      const tags = (arr, cls) => (arr||[]).map(t=>`<span class="tag ${cls}">${esc(t)}</span>`).join('');
+      const alertas = d.alertas || [];
+      const ingles  = d.ingles  || [];
+      const remoto  = d.remoto  || [];
+
+      const alertHtml = alertas.length ? `
+        <div class="result-section">
+          <div class="section-label">Alertas estratégicos</div>
+          ${alertas.map(a=>`<div class="alert-item"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" style="flex-shrink:0;margin-top:1px;"><path d="M6.5 1.5L12 11H1L6.5 1.5Z" stroke="#C9A876" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 5v3" stroke="#C9A876" stroke-width="1.5" stroke-linecap="round"/><circle cx="6.5" cy="9" r="0.5" fill="#C9A876"/></svg><div class="alert-text">${esc(a)}</div></div>`).join('')}
+        </div>` : '';
+
+      const intlHtml = (ingles.length||remoto.length) ? `
+        <div class="result-section dark">
+          <div class="section-label">Mercado remoto / internacional</div>
+          <div class="tags">${tags([...ingles,...remoto],'tag-dark')}</div>
+        </div>` : '';
+
+      return `
+        <div class="result-header">
+          <div class="result-eyebrow">Cargo-alvo principal</div>
+          <div class="result-cargo">${esc(d.cargo_alvo||'—')}</div>
+          ${(d.variacoes||[]).length?`<div class="var-chips">${(d.variacoes||[]).map(v=>`<span class="var-chip">${esc(v)}</span>`).join('')}</div>`:''}
+        </div>
+
+        <div class="result-section">
+          <div class="section-label">Palavras-chave prioritárias</div>
+          <div class="tags">${tags(d.keywords,'tag-navy')}</div>
+          ${(d.hard_skills||[]).length?`<div class="sub-label">Hard skills</div><div class="tags">${tags(d.hard_skills,'tag-bege')}</div>`:''}
+          ${(d.ferramentas||[]).length?`<div class="sub-label">Ferramentas</div><div class="tags">${tags(d.ferramentas,'tag-brown')}</div>`:''}
+        </div>
+
+        ${(d.transferiveis||[]).length?`
+        <div class="result-section">
+          <div class="section-label">Habilidades transferíveis</div>
+          <div class="tags">${tags(d.transferiveis,'tag-bege')}</div>
+        </div>`:''}
+
+        ${intlHtml}
+
+        <div class="result-section">
+          <div class="section-label">Onde aplicar no LinkedIn</div>
+          <div class="where-row"><div class="where-key">Headline</div><div class="where-val">${esc(d.headline||'')}</div></div>
+          <div class="where-row"><div class="where-key">Sobre</div><div class="where-val">${esc(d.sobre||'')}</div></div>
+          <div class="where-row"><div class="where-key">Experiências</div><div class="where-val">${esc(d.experiencias||'')}</div></div>
+          <div class="where-row"><div class="where-key">Skills</div><div class="where-val">${esc(d.skills||'')}</div></div>
+        </div>
+
+        ${alertHtml}
+
+        <div class="result-section dark">
+          <div class="section-label">Direcionamento estratégico</div>
+          <p class="direction-text">${esc(d.direcao||'')}</p>
+        </div>
+
+        <div class="cta-section">
+          <div class="cta-inner">
+            <div class="cta-eyebrow">Próximo passo · Método Turney</div>
+            <h2>Agora vamos construir<br>seu <em>LinkedIn estratégico</em></h2>
+            <p class="cta-quote">"Não oferecemos atalhos.<br>Oferecemos clareza, estratégia e ação."</p>
+            <button class="btn-cta" id="btn-whatsapp">
+              <svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M9 1.5C4.86 1.5 1.5 4.86 1.5 9c0 1.35.37 2.62 1.01 3.71L1.5 16.5l3.94-1C6.47 16.13 7.7 16.5 9 16.5c4.14 0 7.5-3.36 7.5-7.5S13.14 1.5 9 1.5z" fill="#25D366"/><path d="M6.75 6c-.18-.45-.45-.45-.63-.45h-.54c-.18 0-.45.09-.72.36-.27.27-.9.9-.9 2.16s.9 2.52 1.02 2.7c.12.18 1.74 2.7 4.26 3.69C11.43 15 11.79 14.85 12.21 14.85c.45 0 1.35-.54 1.53-1.08.18-.54.18-.99.09-1.08-.09-.09-.27-.18-.54-.27-.27-.09-1.62-.81-1.89-.9-.27-.09-.45-.09-.63.09-.18.27-.72.9-.9 1.08-.18.18-.36.18-.63.09-.27-.09-1.17-.45-2.25-1.44-.81-.72-1.35-1.62-1.53-1.89-.18-.27 0-.45.09-.63.09-.09.27-.27.36-.45.09-.18.18-.27.18-.45 0-.18-.45-1.35-.63-1.8z" fill="white"/></svg>
+              Quero construir meu perfil magnético
+            </button>
+          </div>
+        </div>`;
+    }
+
+    function attachResultEvents() {
+      const btn = $('btn-whatsapp');
+      if (btn) btn.addEventListener('click', openWhatsApp);
+    }
+
+    // ─── ACTIONS ───────────────────────────────────────────────
+    function openWhatsApp() {
+      const name = state.answers[12] || '';
+      const msg  = encodeURIComponent(`Olá! Fiz o diagnóstico de palavras-chave da Turney Academy e quero construir meu LinkedIn estratégico. Meu nome é ${name}.`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+    }
+
+    function goBack() {
+      if (state.currentQ > 0) {
+        state.currentQ--;
+        render();
+      }
+    }
+
+    function handleSkip() {
+      state.answers[state.currentQ] = '(não informado)';
+      advance();
+    }
+
+    function showInputError(input, msg) {
+      input.style.borderColor = "#E07070";
+      input.style.boxShadow   = "0 0 0 3px rgba(224,112,112,0.18)";
+      let e = document.getElementById("input-error");
+      if (!e) { e = document.createElement("p"); e.id = "input-error";
+        e.style.cssText = "color:#E07070;font-size:12px;margin-top:8px;line-height:1.5;"; }
+      e.textContent = msg;
+      if (input.nextSibling !== e) input.parentNode.insertBefore(e, input.nextSibling);
+      input.focus();
+      setTimeout(() => { input.style.borderColor=""; input.style.boxShadow=""; e.textContent=""; }, 3500);
+    }
+    function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+    function isValidPhone(v) { var d = v.replace(/[\s\-\(\)\+\.]/g,""); return /^\d{10,15}$/.test(d); }
+
+    function handleNext() {
+      const input = $('ans');
+      if (!input) return;
+      const val = input.value.trim();
+      const q   = QUESTIONS[state.currentQ];
+      if (!val && !q.optional) {
+        showInputError(input, 'Por favor, preencha este campo antes de avançar.');
+        return;
+      }
+      if (q.id === 13 && val && !isValidEmail(val)) {
+        showInputError(input, 'Digite um e-mail válido. Ex: nome@email.com');
+        return;
+      }
+      if (q.id === 14 && val && !isValidPhone(val)) {
+        showInputError(input, 'Digite um número válido com DDD. Ex: 11 99999-0000');
+        return;
+      }
+      state.answers[state.currentQ] = val || '(não informado)';
+      advance();
+    }
+
+    function advance() {
+      const next = state.currentQ + 1;
+
+      // Show transition screen right before lead capture
+      if (next === LEAD_START) {
+        state.showTransition = true;
+        render();
+        return;
+      }
+
+      state.currentQ = next;
+
+      if (state.currentQ >= QUESTIONS.length) {
+        state.loading = true;
+        render();
+        sendToSheet();
+        generateResult();
+      } else {
+        render();
+      }
+    }
+
+    // ─── SHEET ────────────────────────────────────────────────
+    function sendToSheet() {
+      try {
+        const payload = {
+          nome:             state.answers[12] || "",
+          email:            state.answers[13] || "",
+          whatsapp:         state.answers[14] || "",
+          salario_desejado: state.answers[15] || "",
+          salario_atual:    state.answers[16] || "",
+        };
+        fetch(SHEET_WEBHOOK, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch(e) {
+        console.warn("Sheet send failed (non-blocking):", e);
+      }
+    }
+
+    // ─── API ───────────────────────────────────────────────────
+    async function generateResult() {
+      const answersText = QUESTIONS.map((q,i) => {
+        const a = state.answers[i] || '(não respondido)';
+        return `Pergunta ${i+1}: ${q.text}\nResposta: ${a}`;
+      }).join('\n\n');
+
+      const prompt = `Você é especialista em carreira internacional, LinkedIn estratégico e reposicionamento para brasileiros qualificados que moram fora ou trabalham remotamente.
+
+Com base nas respostas abaixo, gere diagnóstico estratégico. Tom consultivo, direto, com prova e método. Sem clichês motivacionais. Retorne SOMENTE JSON válido.
+
+RESPOSTAS:
+${answersText}
+
+JSON:
+{
+  "cargo_alvo": "cargo principal",
+  "variacoes": ["v1","v2","v3","v4","v5"],
+  "keywords": ["kw1","kw2","kw3","kw4","kw5","kw6","kw7","kw8","kw9","kw10"],
+  "hard_skills": ["s1","s2","s3","s4","s5"],
+  "ferramentas": ["f1","f2","f3","f4"],
+  "transferiveis": ["habilidade: explicação direta","habilidade: explicação direta","habilidade: explicação direta"],
+  "ingles": ["term1","term2","term3","term4"],
+  "remoto": ["t1","t2"],
+  "headline": "orientação prática para headline",
+  "sobre": "orientação para seção Sobre",
+  "experiencias": "orientação para experiências",
+  "skills": "orientação para Skills",
+  "direcao": "parágrafo consultivo de 3-4 frases sobre posicionamento no mercado internacional",
+  "alertas": []
+}
+
+REGRAS GERAIS: tom consultivo e direto; use termos que recrutadores internacionais buscam; inclua variações em inglês se o profissional busca mercado internacional; nao invente experiencias nao mencionadas; alertas apenas se houver problema real.
+
+REGRA OBRIGATORIA PARA O CAMPO headline:
+A headline deve conter 3 elementos: (1) Cargo ou area de atuacao, (2) Especialidade ou setor, (3) Principais habilidades ou ferramentas. Estrutura: Cargo | Especialidade | Habilidades. Nao use apenas cargo generico. A headline funciona como palavra-chave para o algoritmo do LinkedIn. Retorne uma headline pronta, nao uma instrucao. Exemplo: "Project Manager | SaaS e Fintech | Agile - Jira - OKRs".
+
+REGRA OBRIGATORIA PARA O CAMPO sobre:
+O About nao e biografia. E vitrine de valor profissional. Retorne um texto pronto (nao instrucoes) com esta estrutura obrigatoria: (1) Quem voce e profissionalmente: area e experiencia em 1-2 frases. (2) Que problema voce resolve: impacto com numeros sempre que possivel. (3) Principais habilidades: liste 4-6 competencias relevantes. Nao narrar trajetoria cronologica. Nao listar cargos antigos. Focar em valor entregado.`;
+
+      let _rawText = '';
+      try {
+        const res = await fetch("https://api.anthropic.com/v1/messages", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-api-key": ANTHROPIC_KEY,
+            "anthropic-version": "2023-06-01",
+            "anthropic-dangerous-direct-browser-access": "true"
+          },
+          body: JSON.stringify({
+            model: "claude-sonnet-4-6",
+            max_tokens: 2000,
+            messages: [{ role: "user", content: prompt }]
+          })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          const msg = data?.error?.message || JSON.stringify(data);
+          throw new Error("HTTP " + res.status + ": " + msg);
+        }
+
+        _rawText = (data.content || []).map(i => i.text || '').join('');
+
+        // Strip markdown fences if present
+        let clean = _rawText.replace(/^```json\s*/,'').replace(/```\s*$/,'').trim();
+
+        // Grab the first { ... } block
+        const m = clean.match(/{[\s\S]*}/);
+        if (!m) throw new Error("No JSON object found in response. Raw: " + _rawText.slice(0,200));
+
+        state.result = JSON.parse(m[0]);
+
+      } catch(e) {
+        console.error("generateResult error:", e, "raw:", _rawText);
+        state.result = { _error: true, _msg: e.message, _raw: _rawText };
+      }
+      state.loading = false;
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
